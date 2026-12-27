@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "3bot-notes: a classic yellow-paper notebook with local saving, search, pins, sharing, offline access and 30-day recovery.",
-  "homepage": "https://3bot-notes.vercel.app",
+  "homepage": "https://notes.3bot.dev",
   "engines": {
     "node": ">=22.18.0"
   },

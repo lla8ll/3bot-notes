@@ -6,14 +6,14 @@
 
 **دفتر ملاحظات كلاسيكي على ورق أصفر مسطّر — محلي بالكامل، يعمل دون اتصال، ودون حساب.**
 
-[![الموقع](https://img.shields.io/badge/الموقع-3bot--notes.vercel.app-765033?style=flat-square)](https://3bot-notes.vercel.app)
+[![الموقع](https://img.shields.io/badge/الموقع-notes.3bot.dev-765033?style=flat-square)](https://notes.3bot.dev)
 [![الإصدار](https://img.shields.io/badge/الإصدار-1.1.1-f7e69a?style=flat-square&labelColor=765033)](package.json)
 [![CI](https://img.shields.io/github/actions/workflow/status/lla8ll/3bot-notes/pages.yml?branch=main&style=flat-square&label=CI)](https://github.com/lla8ll/3bot-notes/actions)
-[![PWA](https://img.shields.io/badge/PWA-قابل_للتثبيت-4c8bf5?style=flat-square)](https://3bot-notes.vercel.app)
-[![الخصوصية](https://img.shields.io/badge/البيانات-على_جهازك_فقط-2e7d32?style=flat-square)](https://3bot-notes.vercel.app/privacy.html)
+[![PWA](https://img.shields.io/badge/PWA-قابل_للتثبيت-4c8bf5?style=flat-square)](https://notes.3bot.dev)
+[![الخصوصية](https://img.shields.io/badge/البيانات-على_جهازك_فقط-2e7d32?style=flat-square)](https://notes.3bot.dev/privacy.html)
 [![الترخيص](https://img.shields.io/badge/License-MIT-765033?style=flat-square)](LICENSE)
 
-[**افتح التطبيق**](https://3bot-notes.vercel.app) · [سياسة الخصوصية](https://3bot-notes.vercel.app/privacy.html) · [الإبلاغ عن مشكلة](https://github.com/lla8ll/3bot-notes/issues)
+[**افتح التطبيق**](https://notes.3bot.dev) · [سياسة الخصوصية](https://notes.3bot.dev/privacy.html) · [الإبلاغ عن مشكلة](https://github.com/lla8ll/3bot-notes/issues)
 
 </div>
 
@@ -29,7 +29,7 @@
 
 ## لقطات واجهة الدفتر
 
-التُقطت هذه اللقطات في 24 ديسمبر 2026 باستخدام ملاحظات تجريبية فقط، قبل إعادة التسمية إلى 3bot-notes؛ لذلك قد يظهر فيها الاسم أو الأيقونة السابقان، بينما تعرض واجهة الدفتر والورق الأصفر المسطّر في الوضعين. الموقع الرسمي الحالي هو [3bot-notes](https://3bot-notes.vercel.app).
+التُقطت هذه اللقطات في 24 ديسمبر 2026 باستخدام ملاحظات تجريبية فقط، قبل إعادة التسمية إلى 3bot-notes؛ لذلك قد يظهر فيها الاسم أو الأيقونة السابقان، بينما تعرض واجهة الدفتر والورق الأصفر المسطّر في الوضعين. الموقع الرسمي الحالي هو [3bot-notes](https://notes.3bot.dev).
 
 ### الجوال — واجهة بعرض 375 بكسل
 
@@ -86,7 +86,7 @@
 - لا يرسل التطبيق محتوى ملاحظاتك إلى أي خادم، ولا يستخدم حسابات أو أدوات تتبّع أو إعلانات. التخزين المحلي والنسخ المصدّرة غير مشفّرين بالتطبيق؛ قد تتمكن إضافات المتصفح أو لوحة المفاتيح أو خدمات التدقيق الإملائي المفعّلة في جهازك من الوصول إلى النص بحسب إعداداتك.
 - ملف التصدير **غير مشفّر**؛ احفظه في مكان خاص ولا تشاركه.
 - مسح بيانات الموقع أو إلغاء تثبيت التطبيق يمحو الملاحظات؛ صدّر نسخة احتياطية من أي دفتر مهم. الملاحظات محفوظة محليًا في هذا المتصفح على https://3bot-notes.vercel.app؛ لنقلها إلى جهاز أو متصفح آخر استخدم Move → Export ثم Move → Import هناك.
-- التفاصيل الكاملة في [سياسة الخصوصية](https://3bot-notes.vercel.app/privacy.html).
+- التفاصيل الكاملة في [سياسة الخصوصية](https://notes.3bot.dev/privacy.html).
 
 ## التقنيات
 
@@ -186,7 +186,7 @@ SECURITY.md / LICENSE      سياسة الإبلاغ الأمني وترخيص M
 
 ### Vercel (الإنتاج الحالي)
 
-الموقع الرسمي: **https://3bot-notes.vercel.app** — يُنشر تلقائيًا من فرع `main`، مع معاينة لكل طلب سحب. ترويسات الأمان في `vercel.json` تشمل CSP صارمة (`script-src 'self'` دون `unsafe-inline` أو `unsafe-eval`) ومنع التضمين في إطارات وعزل نافذة الفتح بين الأصول (`Cross-Origin-Opener-Policy: same-origin`) و`Referrer-Policy: no-referrer` وPermissions-Policy مقيّدة، و`Cache-Control: no-cache` لملف Service Worker.
+الموقع الرسمي: **https://notes.3bot.dev** — يُنشر تلقائيًا من فرع `main`، مع معاينة لكل طلب سحب. ترويسات الأمان في `vercel.json` تشمل CSP صارمة (`script-src 'self'` دون `unsafe-inline` أو `unsafe-eval`) ومنع التضمين في إطارات وعزل نافذة الفتح بين الأصول (`Cross-Origin-Opener-Policy: same-origin`) و`Referrer-Policy: no-referrer` وPermissions-Policy مقيّدة، و`Cache-Control: no-cache` لملف Service Worker.
 
 ### GitHub Pages (اختياري)
 

@@ -195,7 +195,7 @@ test('rebrand canonical identity uses new public URLs while preserving existing 
   const manifest = JSON.parse(await read('public/manifest-v2.webmanifest'));
   const twa = JSON.parse(await read('twa-manifest.json'));
   assert.equal(pkg.name, '3bot-notes');
-  assert.equal(pkg.homepage, 'https://3bot-notes.vercel.app');
+  assert.equal(pkg.homepage, 'https://notes.3bot.dev');
   assert.equal(manifest.name, '3bot-notes');
   assert.equal(manifest.short_name, '3bot-notes');
   assert.equal(twa.name, '3bot-notes');
@@ -210,7 +210,7 @@ test('rebrand canonical identity uses new public URLs while preserving existing 
   assert.match(await read('scripts/gen-signing-keystore.py'), /pocket-notes-rsa-/);
   assert.match(await read('scripts/gen-signing-keystore.py'), /NameOID.COMMON_NAME, "Pocket Notes"/);
   assert.ok(JSON.parse(await read('public/.well-known/assetlinks.json'))[0].target.sha256_cert_fingerprints.includes('E2:22:FD:71:CB:0E:BD:8E:B0:B7:94:C7:1E:14:0B:CD:11:92:C9:1A:56:3E:27:05:52:F6:BF:F6:4B:FC:32:42'));
-  assert.match(await read('index.html'), /rel="canonical" href="https:\/\/3bot-notes\.vercel\.app\/"/);
+  assert.match(await read('index.html'), /rel="canonical" href="https:\/\/notes\.3bot\.dev\/"/);
   assert.match(await read('public/privacy.html'), /https:\/\/github\.com\/lla8ll\/3bot-notes\/issues/);
   assert.doesNotMatch(await read('src/components/Transfer.tsx'), /pkt-notes\.vercel\.app/);
   assert.equal(createHash('sha256').update(await readFile(new URL('assets/branding/pocket-notes-original.png', root))).digest('hex'), 'ce831f34a8f754798027b438df03cc48e1ba4b33962b27bc44354dcc77e2731c');

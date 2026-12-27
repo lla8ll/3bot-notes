@@ -86,7 +86,7 @@ for (const base of ['https://example.test/', 'https://example.test/pocket-notes/
     assert.ok(references.some((url) => url.endsWith('.js')));
     assert.ok(references.some((url) => url.endsWith('.css')));
     for (const reference of references) {
-      if (reference === 'https://3bot-notes.vercel.app/') {
+      if (reference === 'https://notes.3bot.dev/') {
         assert.ok(html.includes('<link rel="canonical" href="' + reference + '"'));
         continue;
       }
@@ -202,7 +202,7 @@ test('production identity and response headers protect the local notebook', asyn
   const csp = headers.find((item) => item.key === 'Content-Security-Policy').value;
   assert.match(csp, /script-src 'self';/);
   assert.match(csp, /frame-ancestors 'none'/);
-  assert.match(html, /<link rel="canonical" href="https:\/\/3bot-notes\.vercel\.app\/" \/>/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/notes\.3bot\.dev\/" \/>/);
   assert.ok(!html.includes('netlify.app'));
 });
 

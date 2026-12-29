@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { panel } from "../device.mjs";
+import { useEffect, useRef, useState } from 'react';
 import { decodeNotes, encodeNotes, purgeExpired } from '../utils/notes';
 import type { Note } from '../utils/notes';
 import { mergeNotebook } from '../utils/storage';
@@ -6,6 +7,8 @@ import { mergeNotebook } from '../utils/storage';
 export function Transfer({ notes, onImport, blocked }: {
   notes: Note[]; onImport: (incoming: Note[]) => boolean; blocked: boolean;
 }) {
+  const sync = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (sync.current) return panel(sync.current); }, []);
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const [incoming, setIncoming] = useState<Note[] | null>(null);
@@ -50,7 +53,8 @@ export function Transfer({ notes, onImport, blocked }: {
       onClose={() => { if (input.current) input.current.value = ''; setIncoming(null); }}>
       <h2 id="transfer-title">Move notes</h2>
       <p>Exports include Recently Deleted. Keep the unencrypted file private.</p>
-      <p>Notes live in this browser on this site. To move them to another device or browser, export your notebook here, then import the file there. Nothing is moved automatically.</p>
+      <p>Notes live in this browser on this site. To move them to another device or browser, export your notebook here, then import the file there. Sync is optional.</p>
+      <div ref={sync} />
       <input ref={input} type="file" hidden accept=".json,application/json" onChange={(event) => {
         const file = event.target.files?.[0];
         if (file) void read(file);

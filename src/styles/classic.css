@@ -433,3 +433,5 @@ button, h1, .toolbar, .note-date { -webkit-user-select: none; user-select: none;
 .transfer-button { display: flex; align-items: center; gap: 2px; min-height: 44px; padding: 2px 1px; background: none; border: 0; cursor: pointer; color: var(--shell-text); font: inherit; font-size: .8125rem; font-weight: 700; }
 .classic-alert { overflow-y: auto; }
 a.toolbar-link { text-decoration: none; }
+
+.suite-button { font: bold 14px system-ui; color:#fff; background:#135b73; border:0; padding:10px 12px; margin:4px; border-radius:10px; cursor:pointer }

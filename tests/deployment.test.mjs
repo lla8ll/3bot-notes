@@ -109,10 +109,10 @@ for (const base of ['https://example.test/', 'https://example.test/pocket-notes/
 }
 
 test('deployed metadata and icon formats identify 3bot-notes', async () => {
-  assert.match(html, /<title>3bot-notes<\/title>/);
-  assert.match(html, /name="apple-mobile-web-app-title" content="3bot-notes"/);
-  assert.equal(manifest.name, '3bot-notes');
-  assert.equal(manifest.short_name, '3bot-notes');
+  assert.match(html, /<title>ملاحظة<\/title>/);
+  assert.match(html, /name="apple-mobile-web-app-title" content="ملاحظة"/);
+  assert.equal(manifest.name, 'ملاحظة');
+  assert.equal(manifest.short_name, 'ملاحظة');
   assert.ok(manifest.icons.some((icon) => icon.purpose === 'maskable'));
   const icons = [
     ...manifest.icons.map((icon) => [new URL(icon.src, 'https://example.test/').pathname.slice(1), Number(icon.sizes.split('x')[0])]),
@@ -218,7 +218,7 @@ test('offline navigation serves privacy and a branded 404 instead of the app she
   assert.match(worker, /404\.html/);
   assert.match(worker, /skipWaiting/);
   const notFound = await readFile(path.join(dist, '404.html'), 'utf8');
-  assert.match(notFound, /3bot-notes/);
+  assert.match(notFound, /ملاحظة/);
   assert.match(notFound, /href="\.\/"/);
 });
 

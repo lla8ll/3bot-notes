@@ -20,7 +20,7 @@ export function extractChangelogSection(changelog, version) {
 
 export function buildReleaseNotes(changelog, version) {
   const section = extractChangelogSection(changelog, version);
-  return `# 3bot-notes — الإصدار ${version}
+  return `# ملاحظة — الإصدار ${version}
 
 ${section}
 

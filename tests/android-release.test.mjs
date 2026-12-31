@@ -105,7 +105,7 @@ test('release notes come from the changelog section and fail closed', async () =
   const changelog = await readFile(new URL('../CHANGELOG.md', import.meta.url), 'utf8');
   const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
   const notes = buildReleaseNotes(changelog, pkg.version);
-  assert.match(notes, new RegExp(`# 3bot-notes — الإصدار ${pkg.version.replaceAll('.', '\\.')}`));
+  assert.match(notes, new RegExp(`# ملاحظة — الإصدار ${pkg.version.replaceAll('.', '\\.')}`));
   assert.ok(notes.includes(extractChangelogSection(changelog, pkg.version)));
   assert.match(notes, /SHA256SUMS/);
   assert.match(notes, /com\.threebot\.pocketnotes/);
@@ -196,10 +196,10 @@ test('rebrand canonical identity uses new public URLs while preserving existing 
   const twa = JSON.parse(await read('twa-manifest.json'));
   assert.equal(pkg.name, '3bot-notes');
   assert.equal(pkg.homepage, 'https://notes.3bot.dev');
-  assert.equal(manifest.name, '3bot-notes');
-  assert.equal(manifest.short_name, '3bot-notes');
-  assert.equal(twa.name, '3bot-notes');
-  assert.equal(twa.launcherName, '3bot-notes');
+  assert.equal(manifest.name, 'ملاحظة');
+  assert.equal(manifest.short_name, 'ملاحظة');
+  assert.equal(twa.name, 'ملاحظة');
+  assert.equal(twa.launcherName, 'ملاحظة');
   // Package identity and signing alias keep install-over upgrades working;
   // the Android host is the current 3bot-notes address.
   assert.equal(twa.host, '3bot-notes.vercel.app');

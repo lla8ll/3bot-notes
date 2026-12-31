@@ -39,7 +39,7 @@ export function Transfer({ notes, onImport, blocked }: {
       setIncoming(decoded);
       setMessage('');
     } catch {
-      setMessage('Choose a valid 3bot-notes JSON file up to 4 MB.');
+      setMessage('Choose a valid ملاحظة JSON file up to 4 MB.');
     }
   }
 

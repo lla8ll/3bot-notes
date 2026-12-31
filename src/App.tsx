@@ -171,7 +171,7 @@ export default function App() {
   }
 
   return <div className="desktop-surface">
-    <main className="notes-app" aria-label="3bot-notes"
+    <main className="notes-app" aria-label="ملاحظة"
       onKeyDown={(event) => {
         if (event.key === 'Escape' && !confirmation && !copyOpen) {
           if (screen === 'editor') { event.preventDefault(); showList(editorSource); }

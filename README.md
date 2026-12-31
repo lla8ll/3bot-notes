@@ -9,7 +9,7 @@
 **دفتر ملاحظات كلاسيكي على ورق أصفر مسطّر — يعمل دون اتصال مع مزامنة اختيارية عبر رفيقي.**
 
 [![الموقع](https://img.shields.io/badge/الموقع-notes.3bot.dev-765033?style=flat-square)](https://notes.3bot.dev)
-[![الإصدار](https://img.shields.io/badge/الإصدار-1.1.1-f7e69a?style=flat-square&labelColor=765033)](package.json)
+[![الإصدار](https://img.shields.io/badge/الإصدار-1.1.2-f7e69a?style=flat-square&labelColor=765033)](package.json)
 [![CI](https://img.shields.io/github/actions/workflow/status/lla8ll/3bot-notes/pages.yml?branch=main&style=flat-square&label=CI)](https://github.com/lla8ll/3bot-notes/actions)
 [![PWA](https://img.shields.io/badge/PWA-قابل_للتثبيت-4c8bf5?style=flat-square)](https://notes.3bot.dev)
 [![الخصوصية](https://img.shields.io/badge/البيانات-مزامنة_اختيارية-2e7d32?style=flat-square)](https://notes.3bot.dev/privacy.html)
@@ -230,7 +230,7 @@ workflow الملف `.github/workflows/pages.yml` يختبر ويبني عند �
 
 ## حالة المشروع
 
-الإصدار **1.1.1** هو نسخة المصدر الحالية؛ أحدث إصدار أندرويد منشور سابقًا هو `v1.1.0` (APK وAAB موقّعان بمفتاح الإصدار الثابت نفسه وبصمة `assetlinks.json` حقيقية منشورة، مع ملف `SHA256SUMS`). سجل التغييرات في [CHANGELOG.md](CHANGELOG.md). لا مزامنة سحابية ولا حسابات عمدًا؛ أي تطوير لاحق يكون بطلب جديد دون كسر صيغة البيانات أو هوية التوقيع.
+الإصدار **1.1.2** هو نسخة المصدر الحالية؛ أحدث إصدار أندرويد منشور سابقًا هو `v1.1.1` (APK وAAB موقّعان بمفتاح الإصدار الثابت نفسه وبصمة `assetlinks.json` حقيقية منشورة، مع ملف `SHA256SUMS`). سجل التغييرات في [CHANGELOG.md](CHANGELOG.md). لا مزامنة سحابية ولا حسابات عمدًا؛ أي تطوير لاحق يكون بطلب جديد دون كسر صيغة البيانات أو هوية التوقيع.
 
 ## الترخيص
 

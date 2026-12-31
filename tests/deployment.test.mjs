@@ -241,8 +241,8 @@ test('historical and active brand originals are exact and icon identity is consi
   const twa = JSON.parse(await readFile('twa-manifest.json', 'utf8'));
   assert.equal(twa.packageId, 'com.threebot.pocketnotes');
   assert.equal(twa.host, '3bot-notes.vercel.app');
-  assert.equal(twa.appVersionName, '1.1.1');
-  assert.equal(twa.appVersionCode, 3);
+  assert.equal(twa.appVersionName, '1.1.2');
+  assert.equal(twa.appVersionCode, 4);
   assert.deepEqual(twa.signingKey, { alias: 'pocketnotes', path: './android.keystore' });
   assert.equal(twa.iconUrl, 'https://3bot-notes.vercel.app/icons/v2/icon-512.png' + version);
   assert.equal(twa.maskableIconUrl, 'https://3bot-notes.vercel.app/icons/v2/icon-maskable-512.png' + version);

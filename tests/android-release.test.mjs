@@ -22,7 +22,7 @@ test('android release workflow rejects implicit publishing and old tags', async 
   assert.match(workflow, /> SHA256SUMS/);
   assert.match(workflow, /sha256sum -c SHA256SUMS/);
   assert.match(workflow, /node scripts\/release-notes\.mjs "\$\{tag#v\}" > release-notes\.md/);
-  assert.match(workflow, /gh release create "\$tag" app-release-signed\.apk app-release-bundle\.aab SHA256SUMS/);
+  assert.match(workflow, /gh release create "\$tag" "\$apk" "\$aab" SHA256SUMS/);
   assert.match(workflow, /--notes-file release-notes\.md/);
 });
 

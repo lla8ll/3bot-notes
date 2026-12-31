@@ -1,6 +1,6 @@
 {
   "name": "3bot-notes",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": true,
   "type": "module",
   "description": "3bot-notes: a classic yellow-paper notebook with local saving, search, pins, sharing, offline access and 30-day recovery.",

@@ -384,3 +384,25 @@ test('an untouched empty note can be discarded, a written note cannot', () => {
   assert.deepEqual(applyNoteAction([empty], { type: 'destroy', id: 'a' }, now), []);
   assert.deepEqual(applyNoteAction([first], { type: 'destroy', id: 'a' }, now), [first]);
 });
+
+test('legacy origin recovery keeps source raw, destination edits and deleted/pinned data across repeated imports', () => {
+  const recoveryNow = Date.parse('2026-12-31T12:00:00Z');
+  const local = { ...first, content: 'تحرير الوجهة' };
+  const legacy = { ...second, content: 'ملاحظة قديمة 📝\n  نص محفوظ', isPinned: true, customMetadata: { source: 'fixture' } };
+  const deleted = { ...first, id: 'old-trash', deletedAt: new Date(recoveryNow - DAY_MS).toISOString() };
+  const raw = JSON.stringify({ version: 1, notes: [first, legacy, deleted] });
+  const source = new MemoryStorage(raw);
+  const destination = new MemoryStorage(encodeNotes([local]));
+  const before = readNotebook(destination, recoveryNow);
+  const recovered = decodeNotes(source.getItem(STORAGE_KEY));
+  const merged = mergeNotebook(before.notes, recovered, recoveryNow);
+  writeNotebook(destination, merged, before.raw);
+  const after = readNotebook(destination, recoveryNow).notes;
+  assert.equal(source.value, raw);
+  assert.equal(source.writes, 0);
+  assert.equal(after.length, 3);
+  assert.deepEqual(after.find(n => n.id === local.id), local);
+  assert.deepEqual(after.find(n => n.id === legacy.id), legacy);
+  assert.deepEqual(after.find(n => n.id === deleted.id), deleted);
+  assert.deepEqual(mergeNotebook(after, recovered, recoveryNow), after);
+});

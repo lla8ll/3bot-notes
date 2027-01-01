@@ -7,10 +7,6 @@ on:
         description: Publish a NEW Android release (existing tags are immutable)
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths:
-      - twa-manifest.json
 
 permissions:
   contents: read
@@ -21,6 +17,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_release == true
     runs-on: ubuntu-latest
     outputs:
       release_tag: ${{ steps.identity.outputs.release_tag }}
@@ -63,7 +60,7 @@ jobs:
             exit 1
           fi
           if [ -n "$RELEASE_KEYSTORE_PASSWORD" ] && [ -n "$RELEASE_KEY_PASSWORD" ]; then
-            pip install -q cryptography
+            python3 -m pip install -q --only-binary=:all: cryptography==51.0.1
             python3 scripts/gen-signing-keystore.py
             echo "SIGNING=release" >> "$GITHUB_ENV"
             echo "KEYSTORE_PASSWORD=$RELEASE_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
@@ -92,6 +89,7 @@ jobs:
           export BUBBLEWRAP_KEY_PASSWORD="${BUBBLEWRAP_KEY_PASSWORD:-android}"
           node scripts/verify-android-release.mjs --prepare-build-manifest
           bubblewrap update --skipVersionUpgrade
+          node scripts/pin-android-guava.mjs
           bubblewrap doctor
           bubblewrap build --skipPwaValidation
       - name: Verify signed release identity against assetlinks
